@@ -1,0 +1,186 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/review"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/palette"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:gravity="center"
+        android:minHeight="44dp"
+        android:orientation="horizontal"
+        android:paddingTop="5dp"
+        android:paddingBottom="1dp" />
+
+    <TextView
+        android:id="@+id/result_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="start|center_vertical"
+        android:lineSpacingExtra="3dp"
+        android:maxLines="4"
+        android:minHeight="44dp"
+        android:paddingStart="16dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp" />
+
+    <FrameLayout
+        android:id="@+id/wave"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="10dp"
+        android:paddingStart="8dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp" />
+
+    <FrameLayout
+        android:id="@+id/review_divider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.75dp"
+            android:layout_gravity="bottom"
+            android:background="#38FFFFFF" />
+
+        <View
+            android:id="@+id/stow_progress"
+            android:layout_width="match_parent"
+            android:layout_height="1.5dp"
+            android:layout_gravity="bottom"
+            android:alpha="0"
+            android:background="#88FFFFFF" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/review_actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/replay"
+            style="@style/CapsuleButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="@string/replay" />
+
+        <View
+            android:layout_width="0.75dp"
+            android:layout_height="18dp"
+            android:background="#2EFFFFFF" />
+
+        <Button
+            android:id="@+id/revise"
+            style="@style/CapsuleButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="@string/revise" />
+
+        <View
+            android:layout_width="0.75dp"
+            android:layout_height="18dp"
+            android:background="#2EFFFFFF" />
+
+        <Button
+            android:id="@+id/stow"
+            style="@style/CapsuleButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="@string/stow" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/edit_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/edit_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginBottom="10dp"
+            android:background="@null"
+            android:gravity="top|start"
+            android:hint="@string/edit_hint"
+            android:imeOptions="flagNoExtractUi"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine|textCapSentences"
+            android:lineSpacingExtra="3dp"
+            android:maxLines="5"
+            android:minLines="2"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="10dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#D8FFFFFF"
+            android:textCursorDrawable="@null"
+            android:textSize="16sp" />
+
+        <View
+            android:id="@+id/edit_divider"
+            android:layout_width="match_parent"
+            android:layout_height="0.75dp"
+            android:background="#38FFFFFF" />
+
+        <LinearLayout
+            android:id="@+id/edit_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/edit_cancel"
+                style="@style/CapsuleButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:text="@string/mini_cancel" />
+
+            <View
+                android:layout_width="0.75dp"
+                android:layout_height="18dp"
+                android:background="#2EFFFFFF" />
+
+            <Button
+                android:id="@+id/edit_save"
+                style="@style/CapsuleButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:text="@string/edit_save"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

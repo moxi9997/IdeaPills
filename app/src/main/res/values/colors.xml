@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Soft white & cool gray surfaces -->
+    <color name="bg_canvas">#F6F8FB</color>
+    <color name="surface_chip">#EDF1F7</color>
+    <color name="surface_chip_stroke">#DCE3EE</color>
+    <color name="divider_subtle">#E3E8F0</color>
+
+    <!-- Deep slate blue-gray typography -->
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#5B6C84</color>
+    <color name="text_on_accent">#FFFFFF</color>
+
+    <!-- Blue accent system (harmonized with classic capsule blue) -->
+    <color name="accent_blue">#3B6FD8</color>
+    <color name="accent_blue_dark">#2454B8</color>
+    <color name="accent_blue_soft">#EAF1FE</color>
+    <color name="accent_blue_stroke">#C5D9FA</color>
+    <color name="accent_blue_ripple">#243B6FD8</color>
+    <color name="ripple_neutral">#161E293B</color>
+
+    <!-- Semantic recording states (shared palette tokens) -->
+    <color name="record_active">#19794E</color>
+    <color name="record_cancel">#BC3446</color>
+</resources>

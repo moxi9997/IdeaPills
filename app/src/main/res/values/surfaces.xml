@@ -1,0 +1,37 @@
+<resources>
+    <style name="CapsuleAlert" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_surface</item>
+        <item name="android:windowElevation">12dp</item>
+        <item name="android:backgroundDimAmount">0.42</item>
+        <item name="android:colorAccent">@color/accent_blue_dark</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:windowTitleStyle">@style/CapsuleDialogTitle</item>
+        <item name="android:textAppearanceLarge">@style/CapsuleDialogTitle</item>
+        <item name="android:textAppearanceMedium">@style/CapsuleDialogBody</item>
+        <item name="android:buttonBarButtonStyle">@style/CapsuleDialogButton</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/CapsuleDialogButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/CapsuleDialogSecondary</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/CapsuleDialogSecondary</item>
+    </style>
+    <style name="CapsuleDialogTitle" parent="@android:style/TextAppearance.Material.Title">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    <style name="CapsuleDialogBody" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    <style name="CapsuleDialogButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textColor">@color/text_on_accent</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">56dp</item>
+        <item name="android:background">@drawable/dialog_button</item>
+    </style>
+    <style name="CapsuleDialogSecondary" parent="@style/CapsuleDialogButton">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:background">@drawable/dialog_secondary</item>
+    </style>
+</resources>

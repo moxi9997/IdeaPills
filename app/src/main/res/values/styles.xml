@@ -1,0 +1,148 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:alertDialogTheme">@style/CapsuleAlert</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/bg_canvas</item>
+        <item name="android:colorAccent">@color/accent_blue</item>
+        <item name="android:colorControlActivated">@color/accent_blue</item>
+        <item name="android:colorControlHighlight">@color/accent_blue_ripple</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+
+    <style name="HomeTheme" parent="AppTheme">
+        <!-- Match the window canvas on releases that draw separate system bar surfaces. -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@color/bg_canvas</item>
+        <item name="android:navigationBarColor">@color/bg_canvas</item>
+        <item name="android:navigationBarDividerColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+
+    <style name="PanelTheme" parent="AppTheme">
+        <!-- The panel covers only part of the width. Let the full-screen dim layer
+             show through both system bars, including on pre-edge-to-edge Android. -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarDividerColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.58</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="MiniTheme" parent="AppTheme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="EditorDialogTheme" parent="AppTheme">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="CapsuleButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14.5sp</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+
+    <style name="MainTitleText">
+        <item name="android:ellipsize">end</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MainSubtitleText">
+        <item name="android:ellipsize">end</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/text_muted</item>
+    </style>
+
+    <style name="MainUtilityChip" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:minWidth">52dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="MainTabButton" parent="@android:style/Widget.Material.Button.Borderless">
+        <item name="android:background">@drawable/tab_indicator</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/text_muted</item>
+    </style>
+
+    <style name="MainWriteChip" parent="@style/MainUtilityChip">
+        <item name="android:background">@drawable/write_chip</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/text_on_accent</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MainEmptyText">
+        <item name="android:gravity">center</item>
+        <item name="android:lineSpacingExtra">6dp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="MainStatusText">
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textColor">@color/text_muted</item>
+    </style>
+
+    <style name="MainRecordButton">
+        <item name="android:background">@drawable/pill</item>
+        <item name="android:backgroundTint">@color/accent_blue</item>
+        <item name="android:elevation">2dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/text_on_accent</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

@@ -1,0 +1,5 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="quick" android:shortcutShortLabel="@string/quick" android:icon="@drawable/bolt">
+        <intent android:action="dev.flash.capsule.QUICK" android:targetPackage="dev.flash.capsule" android:targetClass="dev.flash.capsule.MainActivity"/>
+    </shortcut>
+</shortcuts>

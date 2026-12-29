@@ -1,0 +1,6 @@
+sherpa-onnx v1.12.23 (Apache-2.0)
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.12.23
+Model: sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23 (Apache-2.0)
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models
+Selected int8 encoder, decoder and joiner with tokens.txt. See model.md and sherpa-onnx.txt.
+ONNX Runtime: see onnxruntime.txt.

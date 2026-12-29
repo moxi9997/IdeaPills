@@ -1,0 +1,39 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="end" android:orientation="vertical"
+    android:paddingTop="12dp" android:paddingBottom="12dp">
+    <LinearLayout android:id="@+id/tabs" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginEnd="14dp"
+        android:gravity="center_vertical" android:background="@drawable/panel_bar"
+        android:elevation="6dp">
+        <dev.flash.capsule.PanelTool android:id="@+id/active" android:layout_width="48dp"
+            android:layout_height="48dp" android:contentDescription="@string/pill_menu"/>
+        <dev.flash.capsule.PanelTool android:id="@+id/archive" android:layout_width="48dp"
+            android:layout_height="48dp" android:contentDescription="@string/pill_expand"/>
+        <dev.flash.capsule.PanelTool android:id="@+id/write" android:layout_width="48dp"
+            android:layout_height="48dp" android:contentDescription="@string/pill_new"/>
+        <dev.flash.capsule.PanelTool android:id="@+id/panel" android:layout_width="48dp"
+            android:layout_height="48dp" android:contentDescription="@string/close_panel"/>
+    </LinearLayout>
+    <dev.flash.capsule.SlideList android:id="@+id/list"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="6dp" android:layout_marginBottom="6dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:clipToPadding="false"
+        android:divider="@android:color/transparent" android:dividerHeight="2dp"
+        android:listSelector="#00000000" android:scrollbars="none" android:overScrollMode="never"/>
+    <TextView android:id="@+id/empty" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:gravity="top|end"
+        android:padding="18dp" android:textColor="#FFFFFF" android:textSize="15sp"
+        android:shadowColor="#DD000000" android:shadowRadius="5" android:visibility="gone"/>
+    <CheckBox android:id="@+id/volume" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:visibility="gone" android:saveEnabled="false"/>
+    <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginEnd="14dp" android:layout_marginBottom="8dp"
+        android:minHeight="34dp" android:gravity="center"
+        android:paddingStart="14dp" android:paddingTop="6dp" android:paddingEnd="14dp" android:paddingBottom="6dp"
+        android:textSize="12.5sp" android:textColor="#FFFFFF" android:background="#E63E485A"/>
+    <dev.flash.capsule.RecordButton android:id="@+id/record" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:minWidth="148dp" android:minHeight="48dp"
+        android:paddingStart="20dp" android:paddingTop="10dp" android:paddingEnd="20dp" android:paddingBottom="10dp"
+        android:layout_marginEnd="14dp" android:textColor="#FFFFFF" android:textAllCaps="false"
+        android:background="@drawable/pill" android:textSize="15sp" android:gravity="center"/>
+</LinearLayout>

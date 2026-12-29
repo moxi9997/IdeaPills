@@ -1,0 +1,78 @@
+plugins { id 'com.android.application' }
+// Keep intermediate classes outside file-sync folders when configured locally.
+def localConfig = new Properties()
+def configFile = rootProject.file('local.properties')
+if (configFile.exists()) configFile.withInputStream { localConfig.load(it) }
+if (localConfig.getProperty('capsule.buildDir')) {
+    layout.buildDirectory.set(file(localConfig.getProperty('capsule.buildDir')))
+}
+android {
+    namespace 'dev.flash.capsule'
+    compileSdk { version = release(37) }
+    buildFeatures { buildConfig true }
+    // No kotlin-reflect in this app.
+    packaging { resources { excludes += ['kotlin/*.kotlin_builtins', 'kotlin/**/*.kotlin_builtins'] } }
+    androidResources { noCompress += 'onnx' }
+    defaultConfig {
+        buildConfigField 'boolean', 'OFFLINE_ASR', 'false' 
+        buildConfigField 'boolean', 'DOWNLOAD_ASR', 'false'
+        applicationId 'dev.flash.capsule'
+        minSdk 29
+        targetSdk 37
+        versionCode 36
+        versionName '1.0.0-rc18'
+    }
+    sourceSets { standard { java.srcDir 'src/offline/java'; kotlin.srcDir 'src/offline/java' } }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+        local {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ["release"]
+        }
+        offline {
+            initWith local
+            buildConfigField 'boolean', 'OFFLINE_ASR', 'true'
+            ndk { abiFilters 'arm64-v8a' }
+            proguardFiles 'offline-rules.pro'
+        }
+        standard {
+            initWith offline
+            buildConfigField 'boolean', 'DOWNLOAD_ASR', 'true'
+        }
+        benchmark {
+            initWith release
+            signingConfig signingConfigs.debug
+            applicationIdSuffix '.bench'
+            matchingFallbacks = ['release']
+        }
+        baseline {
+            initWith benchmark
+            applicationIdSuffix '.empty'
+        }
+    }
+}
+androidComponents {
+    beforeVariants(selector().withBuildType("standard")) { it.minSdk = 30 }
+    onVariants(selector().withBuildType("standard")) { variant ->
+        variant.packaging.jniLibs.useLegacyPackaging.set(true)
+    }
+    // Compress only the downloadable lite APK. Offline keeps directly mappable dex.
+    onVariants(selector().withBuildType("local")) { variant ->
+        variant.packaging.dex.useLegacyPackaging.set(true)
+    }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    standardImplementation files('libs/sherpa-onnx-1.12.23.aar')
+    offlineImplementation files('libs/sherpa-onnx-1.12.23.aar')
+}
+
+// Optional integration test depends on files outside the JVM test classpath.
+tasks.withType(Test).configureEach {
+    inputs.files(fileTree('src/offline/assets/zh'))
+}
